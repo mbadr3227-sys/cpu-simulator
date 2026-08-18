@@ -3,15 +3,20 @@ CPU Simulator — CS104 Computer Architecture Portfolio Project
 Simulates the fetch-decode-execute cycle of a MIPS-like processor.
 """
 
+import sys
+
 from memory_bus import MemoryBus
 from cache import Cache
 from cpu import CPU
 
 
 def main():
+    instruction_file = sys.argv[1] if len(sys.argv) > 1 else "data/instruction_input.txt"
+
     print("=" * 50)
     print("  CPU SIMULATOR")
     print("=" * 50)
+    print(f"\nProgram: {instruction_file}")
 
     print("\n[1/3] Initialising the Memory Bus...")
     memory_bus = MemoryBus()
@@ -22,7 +27,7 @@ def main():
 
     print("\n[3/3] Loading instructions into the CPU...")
     cpu = CPU(cache)
-    cpu.load_instructions("data/instruction_input.txt")
+    cpu.load_instructions(instruction_file)
 
     memory_bus.display()
 
